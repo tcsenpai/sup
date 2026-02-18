@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>LANShare - Shared Clipboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Setup Screen (fallback only) -->
+    <div id="setup-screen" class="screen">
+      <div class="setup-backdrop">
+        <div class="ambient-glow"></div>
+      </div>
+      <div class="setup-container">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+          </div>
+          <h1>LANShare</h1>
+          <p>Shared clipboard for your network</p>
+        </div>
+        
+        <div class="setup-card">
+          <div class="input-group">
+            <label>Your Name</label>
+            <input type="text" id="peer-name" placeholder="e.g., John's MacBook" maxlength="20" autocomplete="off">
+          </div>
+          
+          <button id="join-btn" class="btn btn-primary">
+            <span>Join</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+        
+        <div class="setup-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 16v-4M12 8h.01"/>
+          </svg>
+          <span>All devices must be on the same WiFi network</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Main Screen -->
+    <div id="main-screen" class="screen active">
+      <header class="header">
+        <div class="header-brand">
+          <div class="logo-small">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+          </div>
+          <div class="header-title-group">
+            <span class="app-title">LANShare</span>
+            <button id="my-name-display" class="my-name" title="Click to change name">
+              <span>Device</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        
+        <div class="header-actions">
+          <div class="connection-status" id="connection-status" title="Connection status">
+            <span class="status-dot"></span>
+            <span class="status-text">Connected</span>
+          </div>
+        </div>
+      </header>
+      
+      <main class="main-content">
+        <!-- Share Input -->
+        <section class="share-section">
+          <h2>Share Something</h2>
+          <div class="share-box">
+            <textarea 
+              id="share-input" 
+              placeholder="Type or paste text to share with everyone on the network..."
+              maxlength="10000"
+              rows="3"
+            ></textarea>
+            <div class="share-actions">
+              <span id="char-count" class="char-count">0/10000</span>
+              <div class="share-buttons">
+                <button id="share-file-btn" class="btn btn-secondary btn-small">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+                    <polyline points="13 2 13 9 20 9"/>
+                  </svg>
+                  <span>Attach File</span>
+                </button>
+                <button id="share-text-btn" class="btn btn-primary btn-small">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                  </svg>
+                  <span>Share</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Shared Files -->
+        <section id="files-section" class="files-section hidden">
+          <h2>Shared Files</h2>
+          <div id="files-list" class="files-list">
+            <!-- Files added dynamically -->
+          </div>
+        </section>
+        
+        <!-- Messages Dashboard -->
+        <section class="messages-section">
+          <div class="section-header">
+            <h2>Shared Messages</h2>
+            <span class="message-count" id="message-count">0 messages</span>
+          </div>
+          <div id="messages-container" class="messages-list">
+            <!-- Messages added dynamically -->
+          </div>
+          <div id="empty-messages" class="empty-messages">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <p>No messages yet</p>
+            <span>Type above to share something with the network</span>
+          </div>
+        </section>
+        
+        <!-- Nearby Devices -->
+        <section class="devices-section">
+          <div class="section-header">
+            <h2>Online Now</h2>
+            <span class="device-count" id="device-count">0 online</span>
+          </div>
+          <div id="devices-container" class="devices-grid">
+            <!-- Devices added dynamically -->
+          </div>
+        </section>
+      </main>
+    </div>
+    
+    <!-- File Input (Hidden) -->
+    <input type="file" id="file-input" hidden>
+    
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+    
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+      <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <p>Connecting...</p>
+      </div>
+    </div>
+    
+    <!-- Clipboard Feedback -->
+    <div id="clipboard-feedback" class="clipboard-feedback hidden">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+      <span>Copied!</span>
+    </div>
+  </div>
+  
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

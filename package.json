@@ -1,0 +1,18 @@
+{
+  "name": "lanshare",
+  "version": "1.0.0",
+  "description": "Self-hosted LAN file and text sharing - like AirDrop for the web",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["lan", "file-sharing", "p2p", "webrtc", "file-transfer", "airdrop"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.2.1",
+    "socket.io": "^4.8.3",
+    "uuid": "^13.0.0"
+  }
+}

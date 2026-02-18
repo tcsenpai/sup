@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  lanshare:
+    build: .
+    container_name: lanshare
+    # Use host networking for LAN discovery to work properly
+    network_mode: host
+    environment:
+      - PORT=2000
+    restart: unless-stopped
+    # Note: With host networking, ports are bound directly to the host
+    # Access via http://your-host-ip:2000

@@ -1,0 +1,21 @@
+version: '3.8'
+
+# Alternative: Bridge networking mode
+# Use this if host mode doesn't work on your system
+# Note: LAN discovery between devices may not work properly in bridge mode
+
+services:
+  lanshare:
+    build: .
+    container_name: lanshare
+    ports:
+      - "2000:2000"
+    environment:
+      - PORT=2000
+    restart: unless-stopped
+    networks:
+      - lanshare-network
+
+networks:
+  lanshare-network:
+    driver: bridge
