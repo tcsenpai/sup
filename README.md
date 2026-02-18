@@ -1,3 +1,5 @@
+![Sup Screenshot](/public/screenshot.png)
+
 # <img src="/public/logo.svg" width="48" align="center"> Sup 👋
 
 A self-hosted shared clipboard for your local network. Share text and files between devices on the same WiFi instantly - no cloud, no accounts, no setup.
