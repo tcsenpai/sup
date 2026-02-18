@@ -7,12 +7,22 @@
     "start": "node server.js",
     "dev": "node server.js"
   },
-  "keywords": ["lan", "file-sharing", "clipboard", "chat", "local", "sharing"],
+  "keywords": [
+    "lan",
+    "file-sharing",
+    "clipboard",
+    "chat",
+    "local",
+    "sharing"
+  ],
   "author": "",
   "license": "MIT",
   "dependencies": {
     "express": "^5.2.1",
     "socket.io": "^4.8.3",
     "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.5"
   }
 }
