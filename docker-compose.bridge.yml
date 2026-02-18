@@ -7,7 +7,7 @@ version: '3.8'
 services:
   lanshare:
     build: .
-    container_name: lanshare
+    container_name: sup
     ports:
       - "2000:2000"
     environment:

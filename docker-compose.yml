@@ -3,7 +3,7 @@ version: '3.8'
 services:
   lanshare:
     build: .
-    container_name: lanshare
+    container_name: sup
     # Use host networking for LAN discovery to work properly
     network_mode: host
     environment:

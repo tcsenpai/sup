@@ -342,8 +342,8 @@ setInterval(() => {
 const PORT = process.env.PORT || 2000;
 server.listen(PORT, '0.0.0.0', () => {
   const ip = getLocalIP();
-  console.log(`🚀 LANShare running on:`);
+  console.log(`🚀 Sup running on:`);
   console.log(`   Local:   http://localhost:${PORT}`);
   console.log(`   Network: http://${ip}:${PORT}`);
-  console.log(`\n📱 Open on any device connected to the same WiFi`);
+  console.log(`\n📱 Sup! Open on any device connected to the same WiFi`);
 });

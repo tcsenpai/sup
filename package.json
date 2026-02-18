@@ -1,13 +1,13 @@
 {
-  "name": "lanshare",
+  "name": "sup",
   "version": "1.0.0",
-  "description": "Self-hosted LAN file and text sharing - like AirDrop for the web",
+  "description": "Sup? - Share text and files instantly on your LAN",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js"
   },
-  "keywords": ["lan", "file-sharing", "p2p", "webrtc", "file-transfer", "airdrop"],
+  "keywords": ["lan", "file-sharing", "clipboard", "chat", "local", "sharing"],
   "author": "",
   "license": "MIT",
   "dependencies": {

@@ -1,6 +1,6 @@
-# LANShare - Design Guidelines
+# Sup - Design Guidelines
 
-> Design context and principles for all future development on LANShare
+> Design context and principles for all future development on Sup
 
 ---
 

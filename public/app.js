@@ -1,6 +1,6 @@
 /**
- * LANShare - Shared Clipboard for LAN
- * Persistent messages and files like ipshare.net
+ * Sup - Shared Clipboard for LAN
+ * Persistent messages and files
  */
 
 class LANShare {
@@ -100,7 +100,7 @@ class LANShare {
       this.myId = peerId;
       this.myName = name;
       this.hideLoading();
-      this.showToast(`Connected as ${name}`, 'success');
+      this.showToast(`Sup! Connected as ${name}`, 'success');
     });
     
     // Peers

@@ -1,4 +1,4 @@
-# LANShare ⚡
+# Sup 👋
 
 A self-hosted shared clipboard for your local network. Share text and files between devices on the same WiFi instantly - no cloud, no accounts, no setup.
 
@@ -26,7 +26,7 @@ A self-hosted shared clipboard for your local network. Share text and files betw
 ```bash
 # Clone the repository
 git clone <your-repo-url>
-cd lanshare
+cd sup
 
 # Install dependencies
 npm install
@@ -44,7 +44,7 @@ npm start
 docker-compose up -d
 
 # Or using docker run
-docker run -d --network host --name lanshare lanshare
+docker run -d --network host --name sup sup
 
 # Access at http://your-computer-ip:2000
 ```
@@ -117,7 +117,7 @@ docker run -d --network host -e PORT=3000 --name lanshare lanshare
 1. **Use a reverse proxy** (nginx/traefik) for HTTPS
 2. **Firewall rules**: Only expose port 2000 on your local network
 3. **Regular backups**: If you want to keep messages longer, implement a backup strategy
-4. **Monitoring**: Check logs for any issues: `docker logs lanshare`
+4. **Monitoring**: Check logs for any issues: `docker logs sup`
 
 ## 🐛 Troubleshooting
 
@@ -165,4 +165,4 @@ Inspired by [ipshare.net](https://ipshare.net/)
 
 ---
 
-**Enjoy seamless sharing on your LAN!** ⚡
+**Sup! Enjoy seamless sharing on your LAN!** 👋

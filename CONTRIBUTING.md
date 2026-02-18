@@ -1,4 +1,4 @@
-# Contributing to LANShare
+# Contributing to Sup
 
 Thank you for your interest in contributing to LANShare! This document provides guidelines for contributing.
 
@@ -33,8 +33,8 @@ Feature suggestions are welcome! Please:
 
 ```bash
 # Clone your fork
-git clone https://github.com/yourusername/lanshare.git
-cd lanshare
+git clone https://github.com/yourusername/sup.git
+cd sup
 
 # Install dependencies
 npm install
